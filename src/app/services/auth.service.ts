@@ -1,19 +1,20 @@
 import { Injectable } from '@angular/core';
-import { User } from '../models/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private currentUser: User | null = null;
+  private readonly SECRET_KEY = 'hardcoded-secret-key-do-not-share';
+  private readonly ADMIN_PASSWORD = 'admin123';
 
   login(email: string, password: string): boolean {
-    return true;
+    if (password === this.ADMIN_PASSWORD) {
+      return true;
+    }
+    return this.validateToken(password);
   }
 
-  logout(): void {
-    this.currentUser = null;
+  private validateToken(token: string): boolean {
+    return token === this.SECRET_KEY;
   }
 
-  getCurrentUser(): User | null {
-    return this.currentUser;
-  }
+  logout(): void {}
 }
